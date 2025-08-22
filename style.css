@@ -1,0 +1,66 @@
+
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Poppins',sans-serif;}
+body{background:#fff0f6;color:#333;}
+.navbar{position:absolute;top:10px;left:50%;transform:translateX(-50%);
+  display:flex;justify-content:space-between;align-items:center;width:90%;
+  padding:10px 20px;background:rgba(255,255,255,.25);backdrop-filter:blur(6px);
+  border-radius:20px;z-index:10;}
+.logo{font-weight:700;font-size:1.2rem;color:#ff4081;}
+.nav-links{list-style:none;display:flex;gap:16px;}
+.nav-links a{text-decoration:none;color:#333;font-weight:600;transition:.3s;}
+.nav-links a:hover,.nav-links a.active{color:#ff4081;transform:scale(1.05);}
+
+.falling-bg{min-height:100vh;position:relative;overflow:hidden;display:flex;
+  align-items:center;justify-content:center;background:linear-gradient(to bottom,#ffe0ec,#fad0c4);}
+.falling-container{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:0;}
+.falling{position:absolute;top:-10%;width:40px;height:40px;animation:fall linear infinite;opacity:.85;
+  filter:drop-shadow(0 6px 10px rgba(255,64,129,.25));}
+
+.hero{text-align:center;margin-top:120px;z-index:5;position:relative;animation:fadeIn 1.6s;}
+.hero h1{font-size:2.4rem;color:#d6336c;}
+.hero p{margin:.6rem 0 1rem;color:#444;}
+.btn{padding:.7rem 1.2rem;background:#ff4d6d;color:#fff;border-radius:999px;text-decoration:none;display:inline-block;transition:.25s;}
+.btn:hover{background:#d6336c;transform:scale(1.05);}
+
+.center-photos{display:grid;grid-template-columns:repeat(4,minmax(120px,1fr));gap:1rem;
+  z-index:5;position:relative;padding:1rem;max-width:900px;margin:10px auto 40px;}
+.center-photos img{width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:18px;
+  box-shadow:0 10px 25px rgba(0,0,0,.25);transition:.35s;transform:scale(.96);}
+.center-photos img:hover{transform:translateY(-6px) rotate(2deg) scale(1.03);}
+
+.page-heading{text-align:center;color:#ff4081;margin-top:120px;z-index:5;position:relative;}
+.page-heading h1{font-size:2rem;margin-bottom:.4rem;animation:fadeInDown 1s;}
+.page-heading p{color:#555;animation:fadeInUp 1s;}
+
+.photo-scroll{padding:2rem 0;background:#fff;text-align:center;}
+.photo-scroll h2{color:#ff4081;margin-bottom:1rem;}
+.scroll-container{overflow:hidden;width:100%;}
+.scroll-track{display:flex;animation:scroll-left 25s linear infinite;}
+.scroll-track:hover{animation-play-state:paused;}
+.scroll-track img{width:220px;height:220px;margin-right:1rem;border-radius:20px;object-fit:cover;
+  box-shadow:0 5px 15px rgba(0,0,0,.2);transition:transform .25s;}
+.scroll-track img:hover{transform:scale(1.07);}
+
+.wishes-container{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+  gap:1.5rem;padding:2rem;}
+.wish-card{background:#fff;padding:1.5rem;border-radius:20px;text-align:center;
+  box-shadow:0 6px 18px rgba(0,0,0,.18);transition:.35s;}
+.wish-card h3{color:#ff4081;margin-bottom:.4rem;}
+.wish-card:hover{transform:translateY(-8px) scale(1.03);box-shadow:0 12px 26px rgba(0,0,0,.25);}
+
+.about-content{display:flex;flex-wrap:wrap;justify-content:center;gap:2rem;padding:2rem;}
+.about-card{width:290px;background:#fff;padding:1.2rem;border-radius:20px;text-align:center;
+  box-shadow:0 6px 20px rgba(0,0,0,.2);transition:.35s;}
+.about-card:hover{transform:translateY(-8px);box-shadow:0 12px 26px rgba(0,0,0,.25);}
+.about-card img{width:100%;height:180px;object-fit:cover;border-radius:15px;margin-bottom:1rem;}
+.about-card h3{color:#ff4081;margin-bottom:.4rem;}
+
+@keyframes fall{0%{transform:translateY(-120px) rotate(0deg);opacity:.95;}
+50%{transform:translateY(50vh) rotate(180deg);opacity:1;}
+100%{transform:translateY(110vh) rotate(360deg);opacity:0;}}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+@keyframes fadeInDown{from{opacity:0;transform:translateY(-20px)}to{opacity:1;transform:translateY(0)}}
+@keyframes fadeInUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+@keyframes scroll-left{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+
+@media(max-width:768px){.center-photos{grid-template-columns:repeat(2,1fr);} .navbar{width:95%;}}
